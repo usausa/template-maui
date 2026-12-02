@@ -173,7 +173,7 @@
 
 - ClamChart: Line / Area / Bar / Stacked / Scatter / Pie / Heatmap / Climate in tabs
 - Heatmap: calendar like GitHub / matrix
-- Climate: secondary axis / legend table
+- Climate: secondary axis / thresholds on both axes / legend table
 
 ## Sf Chart
 

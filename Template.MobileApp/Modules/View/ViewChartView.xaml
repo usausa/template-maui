@@ -391,7 +391,8 @@
                                Style="{StaticResource PanelTitleLabel}"
                                Text="48 時間の温度と湿度" />
                         <clam:ClamChartView Grid.Row="1"
-                                            Style="{StaticResource SampleClimateChart}">
+                                            Style="{StaticResource SampleClimateChart}"
+                                            ThresholdsMode="Lines">
                             <clam:ClamChartView.XAxis>
                                 <clam:DateTimeAxis LabelFormat="HH:mm" />
                             </clam:ClamChartView.XAxis>
@@ -401,6 +402,10 @@
                             <clam:ClamChartView.SecondaryYAxis>
                                 <clam:NumericAxis Minimum="0" Maximum="100" Title="%" LabelFormat="N0" />
                             </clam:ClamChartView.SecondaryYAxis>
+                            <clam:ClamChartView.Thresholds>
+                                <clam:ChartThreshold Value="24" Label="24 °C" Level="Warning" />
+                                <clam:ChartThreshold YAxis="Secondary" Value="60" Label="60 %" Level="Warning" />
+                            </clam:ClamChartView.Thresholds>
                             <clam:AreaSeries ItemsSource="{Binding Records}"
                                              YKey="temperature"
                                              Title="室温"
