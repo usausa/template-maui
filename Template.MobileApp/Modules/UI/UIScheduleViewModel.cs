@@ -150,7 +150,7 @@ public sealed partial class UIScheduleViewModel : AppViewModelBase
         }
 
         AllDayEvents = calendarService.GetEvents(day.Date, day.Date)
-            .Select(static x => new UIScheduleAllDay(x.Title, x.Style == CalendarEventStyle.Filled ? x.BackgroundColor : x.TextColor))
+            .Select(static x => new UIScheduleAllDay(x.Title, x.Style == CalendarEventStyle.Filled ? x.BackgroundColor : x.TextColor ?? Colors.White))
             .ToArray();
         Events = calendarService.GetSchedule(day.Date);
         ShowCurrentTime = day.Date == DateOnly.FromDateTime(DateTime.Today);
