@@ -16,6 +16,8 @@ internal sealed class TelemetrySendHandler : DelegatingHandler
 
     private static readonly uint ErrorMessageTag = WireFormat.MakeTag(2, WireFormat.WireType.LengthDelimited);
 
+    private static readonly uint StatusMessageTag = WireFormat.MakeTag(2, WireFormat.WireType.LengthDelimited);
+
     private readonly Lock sync = new();
 
     private readonly Store[] stores;
@@ -81,7 +83,7 @@ internal sealed class TelemetrySendHandler : DelegatingHandler
             Interlocked.Increment(ref succeededCount);
             if (sent is not null)
             {
-                var rejected = await ReadRejectedAsync(response.Content, cancellationToken).ConfigureAwait(false);
+                var rejected = await ReadFieldAsync(response.Content, PartialSuccessTag, FormatRejected, cancellationToken).ConfigureAwait(false);
                 sent(rejected is null, rejected);
             }
 
@@ -94,7 +96,11 @@ internal sealed class TelemetrySendHandler : DelegatingHandler
                 await KeepAsync(request).ConfigureAwait(false);
             }
 
-            sent?.Invoke(false, $"HTTP {(int)response.StatusCode}");
+            if (sent is not null)
+            {
+                var message = await ReadFieldAsync(response.Content, StatusMessageTag, static x => x.ToStringUtf8(), cancellationToken).ConfigureAwait(false);
+                sent(false, String.IsNullOrEmpty(message) ? $"HTTP {(int)response.StatusCode}" : $"HTTP {(int)response.StatusCode} {message}");
+            }
         }
 
         return response;
@@ -201,9 +207,9 @@ internal sealed class TelemetrySendHandler : DelegatingHandler
     }
 
     private static bool IsRetryable(HttpStatusCode code) =>
-        code is HttpStatusCode.TooManyRequests or HttpStatusCode.BadGateway or HttpStatusCode.ServiceUnavailable or HttpStatusCode.GatewayTimeout;
+        code is HttpStatusCode.RequestTimeout or HttpStatusCode.TooManyRequests or HttpStatusCode.BadGateway or HttpStatusCode.ServiceUnavailable or HttpStatusCode.GatewayTimeout;
 
-    private static async Task<string?> ReadRejectedAsync(HttpContent content, CancellationToken cancellationToken)
+    private static async Task<string?> ReadFieldAsync(HttpContent content, uint fieldTag, Func<ByteString, string?> format, CancellationToken cancellationToken)
     {
         if (content.Headers.ContentType?.MediaType != ProtobufMediaType)
         {
@@ -216,9 +222,9 @@ internal sealed class TelemetrySendHandler : DelegatingHandler
             uint tag;
             while ((tag = input.ReadTag()) != 0)
             {
-                if (tag == PartialSuccessTag)
+                if (tag == fieldTag)
                 {
-                    return FormatRejected(input.ReadBytes());
+                    return format(input.ReadBytes());
                 }
 
                 input.SkipLastField();
