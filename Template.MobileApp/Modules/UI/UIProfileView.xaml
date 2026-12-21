@@ -24,22 +24,19 @@
 
             <s:MapToBoolConverter x:Key="PhotosTabConverter">
                 <s:MapToBoolConverter.Entries>
-                    <s:MapToBoolEntry Key="{x:Int32 0}"
-                                      Value="True" />
+                    <s:MapToBoolEntry Key="{x:Int32 0}" Value="True" />
                 </s:MapToBoolConverter.Entries>
             </s:MapToBoolConverter>
 
             <s:MapToBoolConverter x:Key="PostsTabConverter">
                 <s:MapToBoolConverter.Entries>
-                    <s:MapToBoolEntry Key="{x:Int32 1}"
-                                      Value="True" />
+                    <s:MapToBoolEntry Key="{x:Int32 1}" Value="True" />
                 </s:MapToBoolConverter.Entries>
             </s:MapToBoolConverter>
 
             <s:MapToBoolConverter x:Key="LikesTabConverter">
                 <s:MapToBoolConverter.Entries>
-                    <s:MapToBoolEntry Key="{x:Int32 2}"
-                                      Value="True" />
+                    <s:MapToBoolEntry Key="{x:Int32 2}" Value="True" />
                 </s:MapToBoolConverter.Entries>
             </s:MapToBoolConverter>
 
@@ -70,10 +67,7 @@
                 <Setter Property="StrokeThickness" Value="0" />
                 <Setter Property="StrokeShape" Value="RoundRectangle 16" />
                 <Setter Property="Shadow">
-                    <Shadow Offset="0,2"
-                            Brush="Black"
-                            Opacity="0.1"
-                            Radius="10" />
+                    <Shadow Offset="0,2" Brush="Black" Opacity="0.1" Radius="10" />
                 </Setter>
             </Style>
 
@@ -111,10 +105,7 @@
                 <Setter Property="HorizontalOptions" Value="Center" />
                 <Setter Property="TranslationY" Value="-55" />
                 <Setter Property="Shadow">
-                    <Shadow Offset="0,2"
-                            Brush="Black"
-                            Opacity="0.15"
-                            Radius="8" />
+                    <Shadow Offset="0,2" Brush="Black" Opacity="0.15" Radius="8" />
                 </Setter>
             </Style>
 
@@ -211,10 +202,7 @@
                 <Setter Property="FontSize" Value="20" />
                 <Setter Property="BackgroundColor" Value="White" />
                 <Setter Property="Shadow">
-                    <Shadow Offset="0,3"
-                            Brush="Black"
-                            Opacity="0.2"
-                            Radius="6" />
+                    <Shadow Offset="0,3" Brush="Black" Opacity="0.2" Radius="6" />
                 </Setter>
             </Style>
 
@@ -733,7 +721,8 @@
                                       ItemsSource="{Binding Photos}"
                                       Position="{Binding PhotoPosition}"
                                       IndicatorView="{x:Reference PhotoIndicatorView}"
-                                      Loop="False" IsScrollAnimated="False">
+                                      Loop="False"
+                                      IsScrollAnimated="False">
                             <CarouselView.ItemTemplate>
                                 <DataTemplate x:DataType="module:UIProfilePhoto">
                                     <Image Style="{StaticResource PhotoViewerImage}"

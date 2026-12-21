@@ -33,44 +33,30 @@
 
             <s:MapToTextConverter x:Key="FolderNameConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Inbox}"
-                                      Value="受信トレイ" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Starred}"
-                                      Value="スター付き" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Sent}"
-                                      Value="送信済み" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Draft}"
-                                      Value="下書き" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Trash}"
-                                      Value="ゴミ箱" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Inbox}" Value="受信トレイ" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Starred}" Value="スター付き" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Sent}" Value="送信済み" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Draft}" Value="下書き" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Trash}" Value="ゴミ箱" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="FolderIconConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Inbox}"
-                                      Value="{x:Static fonts:MaterialIcons.Inbox}" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Starred}"
-                                      Value="{x:Static fonts:MaterialIcons.Star}" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Sent}"
-                                      Value="{x:Static fonts:MaterialIcons.Send}" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Draft}"
-                                      Value="{x:Static fonts:MaterialIcons.Drafts}" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailView.Trash}"
-                                      Value="{x:Static fonts:MaterialIcons.Delete}" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Inbox}" Value="{x:Static fonts:MaterialIcons.Inbox}" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Starred}" Value="{x:Static fonts:MaterialIcons.Star}" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Sent}" Value="{x:Static fonts:MaterialIcons.Send}" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Draft}" Value="{x:Static fonts:MaterialIcons.Drafts}" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailView.Trash}" Value="{x:Static fonts:MaterialIcons.Delete}" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="DayNameConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static sample:MailDay.Today}"
-                                      Value="今日" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailDay.Yesterday}"
-                                      Value="昨日" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailDay.ThisWeek}"
-                                      Value="今週" />
-                    <s:MapToTextEntry Key="{x:Static sample:MailDay.Earlier}"
-                                      Value="それ以前" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailDay.Today}" Value="今日" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailDay.Yesterday}" Value="昨日" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailDay.ThisWeek}" Value="今週" />
+                    <s:MapToTextEntry Key="{x:Static sample:MailDay.Earlier}" Value="それ以前" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
@@ -325,10 +311,7 @@
                 <Setter Property="FontSize" Value="28" />
                 <Setter Property="behaviors:ButtonOption.PressEffect" Value="True" />
                 <Setter Property="Shadow">
-                    <Shadow Offset="4,4"
-                            Brush="Black"
-                            Opacity="0.5"
-                            Radius="8" />
+                    <Shadow Offset="4,4" Brush="Black" Opacity="0.5" Radius="8" />
                 </Setter>
             </Style>
 
@@ -648,7 +631,8 @@
         <!-- Drawer -->
         <cmc:SideDrawer Grid.Row="0" Grid.RowSpan="4"
                         IsOpen="{Binding IsDrawerOpen}"
-                        DrawerWidth="280" EdgeSwipeEnabled="False">
+                        DrawerWidth="280"
+                        EdgeSwipeEnabled="False">
             <cmc:SideDrawer.DrawerContent>
                 <ContentView behaviors:LazyViewOption.Load="{Binding IsDrawerOpen}">
                     <behaviors:LazyViewOption.Template>

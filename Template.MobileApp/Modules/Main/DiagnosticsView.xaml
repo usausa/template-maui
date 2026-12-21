@@ -26,41 +26,33 @@
             <converters:DurationConverter x:Key="DurationConverter" />
 
             <s:BoolToTextConverter x:Key="TelemetryTextConverter"
-                                   TrueValue="Sending"
-                                   FalseValue="Stopped" />
+                                   TrueValue="Sending" FalseValue="Stopped" />
             <converters:MapToToneConverter x:Key="TelemetryToneConverter">
                 <converters:MapToToneConverter.Entries>
-                    <converters:MapToToneEntry Key="{s:Bool Value=True}"
-                                               Value="Success" />
+                    <converters:MapToToneEntry Key="{s:Bool Value=True}" Value="Success" />
                 </converters:MapToToneConverter.Entries>
             </converters:MapToToneConverter>
             <s:BoolToTextConverter x:Key="CrashPendingTextConverter"
-                                   TrueValue="Not sent"
-                                   FalseValue="None" />
+                                   TrueValue="Not sent" FalseValue="None" />
             <converters:MapToToneConverter x:Key="CrashPendingToneConverter">
                 <converters:MapToToneConverter.Entries>
-                    <converters:MapToToneEntry Key="{s:Bool Value=True}"
-                                               Value="Warning" />
+                    <converters:MapToToneEntry Key="{s:Bool Value=True}" Value="Warning" />
                 </converters:MapToToneConverter.Entries>
             </converters:MapToToneConverter>
 
             <s:BoolToTextConverter x:Key="SendResultTextConverter"
-                                   TrueValue="Succeeded"
-                                   FalseValue="Failed" />
+                                   TrueValue="Succeeded" FalseValue="Failed" />
             <converters:MapToToneConverter x:Key="SendResultToneConverter">
                 <converters:MapToToneConverter.Entries>
-                    <converters:MapToToneEntry Key="{s:Bool Value=True}"
-                                               Value="Success" />
-                    <converters:MapToToneEntry Key="{s:Bool Value=False}"
-                                               Value="Error" />
+                    <converters:MapToToneEntry Key="{s:Bool Value=True}" Value="Success" />
+                    <converters:MapToToneEntry Key="{s:Bool Value=False}" Value="Error" />
                 </converters:MapToToneConverter.Entries>
             </converters:MapToToneConverter>
 
             <s:MapToColorConverter x:Key="LogLevelColorConverter"
                                    DefaultValue="{StaticResource RedDefault}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static logging:LogLevel.Warning}"
-                                       Value="{StaticResource OrangeDefault}" />
+                    <s:MapToColorEntry Key="{x:Static logging:LogLevel.Warning}" Value="{StaticResource OrangeDefault}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
 

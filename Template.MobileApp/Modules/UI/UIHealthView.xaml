@@ -20,8 +20,7 @@
 
             <!-- Converter -->
 
-            <converters:MinuteTextConverter x:Key="SleepTimeConverter"
-                                            HourFormat="{}{0} 時間 {1:D2} 分" MinuteFormat="{}{0} 分" />
+            <converters:MinuteTextConverter x:Key="SleepTimeConverter" HourFormat="{}{0} 時間 {1:D2} 分" MinuteFormat="{}{0} 分" />
 
             <!-- Color -->
 
@@ -414,22 +413,26 @@
                             <clam:NumericAxis IsVisible="False" />
                         </clam:ClamChartView.YAxis>
                         <clam:BarSeries ItemsSource="{Binding Days}"
-                                        YKey="deep" StackGroup="sleep"
+                                        YKey="deep"
+                                        StackGroup="sleep"
                                         Title="深い"
                                         Color="#1565C0"
                                         ValueFormat="{}{0:N0} 分" />
                         <clam:BarSeries ItemsSource="{Binding Days}"
-                                        YKey="light" StackGroup="sleep"
+                                        YKey="light"
+                                        StackGroup="sleep"
                                         Title="浅い"
                                         Color="#4FC3F7"
                                         ValueFormat="{}{0:N0} 分" />
                         <clam:BarSeries ItemsSource="{Binding Days}"
-                                        YKey="rem" StackGroup="sleep"
+                                        YKey="rem"
+                                        StackGroup="sleep"
                                         Title="REM"
                                         Color="#AB47BC"
                                         ValueFormat="{}{0:N0} 分" />
                         <clam:BarSeries ItemsSource="{Binding Days}"
-                                        YKey="awake" StackGroup="sleep"
+                                        YKey="awake"
+                                        StackGroup="sleep"
                                         Title="覚醒"
                                         Color="#FB8C00"
                                         CornerRadius="3"

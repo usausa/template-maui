@@ -21,23 +21,17 @@
 
             <s:MapToTextConverter x:Key="CrowdTextConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static sample:SuperCrowd.Low}"
-                                      Value="空いています" />
-                    <s:MapToTextEntry Key="{x:Static sample:SuperCrowd.Medium}"
-                                      Value="やや混雑" />
-                    <s:MapToTextEntry Key="{x:Static sample:SuperCrowd.High}"
-                                      Value="混雑" />
+                    <s:MapToTextEntry Key="{x:Static sample:SuperCrowd.Low}" Value="空いています" />
+                    <s:MapToTextEntry Key="{x:Static sample:SuperCrowd.Medium}" Value="やや混雑" />
+                    <s:MapToTextEntry Key="{x:Static sample:SuperCrowd.High}" Value="混雑" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToColorConverter x:Key="CrowdColorConverter">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:SuperCrowd.Low}"
-                                       Value="{StaticResource GreenDarken1}" />
-                    <s:MapToColorEntry Key="{x:Static sample:SuperCrowd.Medium}"
-                                       Value="{StaticResource OrangeDarken1}" />
-                    <s:MapToColorEntry Key="{x:Static sample:SuperCrowd.High}"
-                                       Value="{StaticResource RedDarken1}" />
+                    <s:MapToColorEntry Key="{x:Static sample:SuperCrowd.Low}" Value="{StaticResource GreenDarken1}" />
+                    <s:MapToColorEntry Key="{x:Static sample:SuperCrowd.Medium}" Value="{StaticResource OrangeDarken1}" />
+                    <s:MapToColorEntry Key="{x:Static sample:SuperCrowd.High}" Value="{StaticResource RedDarken1}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
 
@@ -368,7 +362,8 @@
                           Style="{StaticResource BannerCarouselView}"
                           ItemsSource="{Binding Banners}"
                           Position="{Binding BannerPosition, Mode=TwoWay}"
-                          IndicatorView="BannerIndicator" Loop="True">
+                          IndicatorView="BannerIndicator"
+                          Loop="True">
                 <CarouselView.ItemTemplate>
                     <DataTemplate x:DataType="{x:Type sample:SuperBanner}">
                         <Border Style="{StaticResource BannerBorder}">

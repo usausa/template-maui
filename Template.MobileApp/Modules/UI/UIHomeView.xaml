@@ -46,52 +46,40 @@
             <s:MapToColorConverter x:Key="DeviceColorConverter"
                                    DefaultValue="{StaticResource CyanAccent3}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceKind.Light}"
-                                       Value="{StaticResource AmberDarken1}" />
-                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceKind.Lamp}"
-                                       Value="{StaticResource AmberDarken1}" />
-                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceKind.Lock}"
-                                       Value="{StaticResource GreenAccent3}" />
+                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceKind.Light}" Value="{StaticResource AmberDarken1}" />
+                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceKind.Lamp}" Value="{StaticResource AmberDarken1}" />
+                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceKind.Lock}" Value="{StaticResource GreenAccent3}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
 
             <s:MapToColorConverter x:Key="StatusColorConverter"
                                    DefaultValue="{StaticResource GreenAccent3}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceStatus.Active}"
-                                       Value="{StaticResource AmberDarken1}" />
-                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceStatus.Issue}"
-                                       Value="{StaticResource RedAccent2}" />
+                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceStatus.Active}" Value="{StaticResource AmberDarken1}" />
+                    <s:MapToColorEntry Key="{x:Static sample:HomeDeviceStatus.Issue}" Value="{StaticResource RedAccent2}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
 
             <s:MapToBoolConverter x:Key="SliderKindConverter">
                 <s:MapToBoolConverter.Entries>
-                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Light}"
-                                      Value="True" />
-                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Lamp}"
-                                      Value="True" />
+                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Light}" Value="True" />
+                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Lamp}" Value="True" />
                 </s:MapToBoolConverter.Entries>
             </s:MapToBoolConverter>
 
             <s:MapToBoolConverter x:Key="TextKindConverter"
                                   DefaultValue="True">
                 <s:MapToBoolConverter.Entries>
-                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Light}"
-                                      Value="False" />
-                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Lamp}"
-                                      Value="False" />
+                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Light}" Value="False" />
+                    <s:MapToBoolEntry Key="{x:Static sample:HomeDeviceKind.Lamp}" Value="False" />
                 </s:MapToBoolConverter.Entries>
             </s:MapToBoolConverter>
 
             <s:MapToTextConverter x:Key="RoomIconConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static sample:HomeRoomKind.LivingRoom}"
-                                      Value="{x:Static fonts:MaterialIcons.Weekend}" />
-                    <s:MapToTextEntry Key="{x:Static sample:HomeRoomKind.Bedroom}"
-                                      Value="{x:Static fonts:MaterialIcons.Bed}" />
-                    <s:MapToTextEntry Key="{x:Static sample:HomeRoomKind.Kitchen}"
-                                      Value="{x:Static fonts:MaterialIcons.Kitchen}" />
+                    <s:MapToTextEntry Key="{x:Static sample:HomeRoomKind.LivingRoom}" Value="{x:Static fonts:MaterialIcons.Weekend}" />
+                    <s:MapToTextEntry Key="{x:Static sample:HomeRoomKind.Bedroom}" Value="{x:Static fonts:MaterialIcons.Bed}" />
+                    <s:MapToTextEntry Key="{x:Static sample:HomeRoomKind.Kitchen}" Value="{x:Static fonts:MaterialIcons.Kitchen}" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
@@ -454,7 +442,9 @@
 
         <!-- Background -->
         <controls:HomeBlurredImage Source="{Binding Home.Room.Background}"
-                                   BlurRadius="18" Dim="0.55" MaxLuminance="0.08" />
+                                   BlurRadius="18"
+                                   Dim="0.55"
+                                   MaxLuminance="0.08" />
 
         <Grid Style="{StaticResource HomeContentGrid}"
               RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto">
@@ -555,7 +545,8 @@
                             ItemsSource="{Binding Home.Room.Devices}">
                 <CollectionView.ItemsLayout>
                     <GridItemsLayout Orientation="Vertical"
-                                     Span="3" HorizontalItemSpacing="8" VerticalItemSpacing="8" />
+                                     Span="3"
+                                     HorizontalItemSpacing="8" VerticalItemSpacing="8" />
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="sample:HomeDevice">
@@ -654,7 +645,8 @@
                 <CollectionView ItemsSource="{Binding Home.Room.Batteries}">
                     <CollectionView.ItemsLayout>
                         <GridItemsLayout Orientation="Vertical"
-                                         Span="3" HorizontalItemSpacing="8" />
+                                         Span="3"
+                                         HorizontalItemSpacing="8" />
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate x:DataType="sample:HomeBattery">

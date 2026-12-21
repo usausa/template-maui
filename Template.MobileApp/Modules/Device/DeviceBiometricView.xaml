@@ -24,112 +24,82 @@
 
             <s:MapToTextConverter x:Key="AvailabilityTextConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.Available}"
-                                      Value="Available" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.NoHardware}"
-                                      Value="No sensor" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.NoneEnrolled}"
-                                      Value="Not enrolled" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.Unavailable}"
-                                      Value="Unavailable now" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.Available}" Value="Available" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.NoHardware}" Value="No sensor" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.NoneEnrolled}" Value="Not enrolled" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricAvailability.Unavailable}" Value="Unavailable now" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <converters:MapToToneConverter x:Key="AvailabilityToneConverter">
                 <converters:MapToToneConverter.Entries>
-                    <converters:MapToToneEntry Key="{x:Static components:BiometricAvailability.Available}"
-                                               Value="Success" />
-                    <converters:MapToToneEntry Key="{x:Static components:BiometricAvailability.NoHardware}"
-                                               Value="Error" />
-                    <converters:MapToToneEntry Key="{x:Static components:BiometricAvailability.NoneEnrolled}"
-                                               Value="Warning" />
+                    <converters:MapToToneEntry Key="{x:Static components:BiometricAvailability.Available}" Value="Success" />
+                    <converters:MapToToneEntry Key="{x:Static components:BiometricAvailability.NoHardware}" Value="Error" />
+                    <converters:MapToToneEntry Key="{x:Static components:BiometricAvailability.NoneEnrolled}" Value="Warning" />
                 </converters:MapToToneConverter.Entries>
             </converters:MapToToneConverter>
 
             <s:MapToTextConverter x:Key="ResultTextConverter"
                                   DefaultValue="—">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Succeeded}"
-                                      Value="✅ Success" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Canceled}"
-                                      Value="↩️ Canceled" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Lockout}"
-                                      Value="🔒 Too many attempts" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Failed}"
-                                      Value="❌ Error" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Succeeded}" Value="✅ Success" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Canceled}" Value="↩️ Canceled" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Lockout}" Value="🔒 Too many attempts" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricResult.Failed}" Value="❌ Error" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="AuthenticationTypeTextConverter"
                                   DefaultValue="">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static components:BiometricAuthenticationType.Biometric}"
-                                      Value="(Biometric)" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricAuthenticationType.DeviceCredential}"
-                                      Value="(Screen lock)" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricAuthenticationType.Biometric}" Value="(Biometric)" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricAuthenticationType.DeviceCredential}" Value="(Screen lock)" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="KeyStateTextConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyState.None}"
-                                      Value="— None" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyState.Available}"
-                                      Value="🔑 Exists" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyState.Invalidated}"
-                                      Value="⚠️ Unusable" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyState.None}" Value="— None" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyState.Available}" Value="🔑 Exists" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyState.Invalidated}" Value="⚠️ Unusable" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="KeyLocationTextConverter"
                                   DefaultValue="—">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.StrongBox}"
-                                      Value="🛡️ StrongBox" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.TrustedEnvironment}"
-                                      Value="🔒 TEE" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.Software}"
-                                      Value="⚠️ Software" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.Unknown}"
-                                      Value="❓ Unknown" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.StrongBox}" Value="🛡️ StrongBox" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.TrustedEnvironment}" Value="🔒 TEE" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.Software}" Value="⚠️ Software" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricKeyLocation.Unknown}" Value="❓ Unknown" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="SignStatusTextConverter"
                                   DefaultValue="—">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Succeeded}"
-                                      Value="✅ Signed" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Canceled}"
-                                      Value="↩️ Canceled" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Lockout}"
-                                      Value="🔒 Too many attempts" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Failed}"
-                                      Value="❌ Error" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.NoKey}"
-                                      Value="— No key" />
-                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.KeyInvalidated}"
-                                      Value="⚠️ Key unusable" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Succeeded}" Value="✅ Signed" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Canceled}" Value="↩️ Canceled" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Lockout}" Value="🔒 Too many attempts" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.Failed}" Value="❌ Error" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.NoKey}" Value="— No key" />
+                    <s:MapToTextEntry Key="{x:Static components:BiometricSignStatus.KeyInvalidated}" Value="⚠️ Key unusable" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="AcceptTextConverter"
                                   DefaultValue="—">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{s:Bool Value=True}"
-                                      Value="✅ Match" />
-                    <s:MapToTextEntry Key="{s:Bool Value=False}"
-                                      Value="❌ Mismatch" />
+                    <s:MapToTextEntry Key="{s:Bool Value=True}" Value="✅ Match" />
+                    <s:MapToTextEntry Key="{s:Bool Value=False}" Value="❌ Mismatch" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 
             <s:MapToTextConverter x:Key="RejectTextConverter"
                                   DefaultValue="—">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{s:Bool Value=False}"
-                                      Value="🛡️ Rejected" />
-                    <s:MapToTextEntry Key="{s:Bool Value=True}"
-                                      Value="⚠️ Accepted" />
+                    <s:MapToTextEntry Key="{s:Bool Value=False}" Value="🛡️ Rejected" />
+                    <s:MapToTextEntry Key="{s:Bool Value=True}" Value="⚠️ Accepted" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
 

@@ -38,102 +38,74 @@
                                    TrueValue="{x:Static fonts:MaterialIcons.Arrow_downward}"
                                    FalseValue="{x:Static fonts:MaterialIcons.Arrow_upward}" />
             <s:BoolToTextConverter x:Key="DirectionMarkConverter"
-                                   TrueValue="↓"
-                                   FalseValue="↑" />
+                                   TrueValue="↓" FalseValue="↑" />
             <converters:InitialConverter x:Key="InitialConverter" />
 
             <s:MapToTextConverter x:Key="StatusTextConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Planned}"
-                                      Value="⏳ 未訪問" />
-                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Visited}"
-                                      Value="✅ 訪問済" />
-                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Revisit}"
-                                      Value="🔁 再訪問" />
-                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Absent}"
-                                      Value="🚫 不在" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Planned}" Value="⏳ 未訪問" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Visited}" Value="✅ 訪問済" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Revisit}" Value="🔁 再訪問" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitStatus.Absent}" Value="🚫 不在" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
             <s:MapToColorConverter x:Key="StatusChipColorConverter"
                                    DefaultValue="{StaticResource BlueGrayDefault}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Visited}"
-                                       Value="{StaticResource GreenDefault}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Revisit}"
-                                       Value="{StaticResource OrangeDefault}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Absent}"
-                                       Value="{StaticResource RedDefault}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Visited}" Value="{StaticResource GreenDefault}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Revisit}" Value="{StaticResource OrangeDefault}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Absent}" Value="{StaticResource RedDefault}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
             <s:MapToColorConverter x:Key="StatusStripColorConverter"
                                    DefaultValue="{StaticResource BlueGrayLighten2}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Visited}"
-                                       Value="{StaticResource GreenDefault}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Revisit}"
-                                       Value="{StaticResource OrangeDefault}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Absent}"
-                                       Value="{StaticResource RedDefault}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Visited}" Value="{StaticResource GreenDefault}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Revisit}" Value="{StaticResource OrangeDefault}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Absent}" Value="{StaticResource RedDefault}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
             <s:MapToColorConverter x:Key="StatusRowColorConverter"
                                    DefaultValue="White">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Visited}"
-                                       Value="{StaticResource GreenLighten5}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Revisit}"
-                                       Value="{StaticResource AmberLighten5}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Absent}"
-                                       Value="{StaticResource RedLighten5}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Visited}" Value="{StaticResource GreenLighten5}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Revisit}" Value="{StaticResource AmberLighten5}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitStatus.Absent}" Value="{StaticResource RedLighten5}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
 
             <s:MapToTextConverter x:Key="CategoryTextConverter">
                 <s:MapToTextConverter.Entries>
-                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.Regular}"
-                                      Value="🗓 定期" />
-                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.New}"
-                                      Value="✨ 新規" />
-                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.Inspection}"
-                                      Value="🔧 点検" />
-                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.Collection}"
-                                      Value="💰 集金" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.Regular}" Value="🗓 定期" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.New}" Value="✨ 新規" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.Inspection}" Value="🔧 点検" />
+                    <s:MapToTextEntry Key="{x:Static sample:VisitCategory.Collection}" Value="💰 集金" />
                 </s:MapToTextConverter.Entries>
             </s:MapToTextConverter>
             <s:MapToColorConverter x:Key="CategoryChipColorConverter"
                                    DefaultValue="{StaticResource LightBlueLighten4}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.New}"
-                                       Value="{StaticResource PurpleLighten4}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Inspection}"
-                                       Value="{StaticResource TealLighten4}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Collection}"
-                                       Value="{StaticResource AmberLighten4}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.New}" Value="{StaticResource PurpleLighten4}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Inspection}" Value="{StaticResource TealLighten4}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Collection}" Value="{StaticResource AmberLighten4}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
             <s:MapToColorConverter x:Key="CategoryTextColorConverter"
                                    DefaultValue="{StaticResource LightBlueDarken2}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.New}"
-                                       Value="{StaticResource PurpleDarken2}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Inspection}"
-                                       Value="{StaticResource TealDarken2}" />
-                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Collection}"
-                                       Value="{StaticResource AmberDarken2}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.New}" Value="{StaticResource PurpleDarken2}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Inspection}" Value="{StaticResource TealDarken2}" />
+                    <s:MapToColorEntry Key="{x:Static sample:VisitCategory.Collection}" Value="{StaticResource AmberDarken2}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
 
             <s:MapToColorConverter x:Key="StaffColorConverter"
                                    DefaultValue="{StaticResource BlueGrayDefault}">
                 <s:MapToColorConverter.Entries>
-                    <s:MapToColorEntry Key="佐藤"
-                                       Value="{StaticResource IndigoDefault}" />
-                    <s:MapToColorEntry Key="鈴木"
-                                       Value="{StaticResource TealDefault}" />
-                    <s:MapToColorEntry Key="高橋"
-                                       Value="{StaticResource DeepPurpleDefault}" />
-                    <s:MapToColorEntry Key="田中"
-                                       Value="{StaticResource CyanDarken1}" />
+                    <s:MapToColorEntry Key="佐藤" Value="{StaticResource IndigoDefault}" />
+                    <s:MapToColorEntry Key="鈴木" Value="{StaticResource TealDefault}" />
+                    <s:MapToColorEntry Key="高橋" Value="{StaticResource DeepPurpleDefault}" />
+                    <s:MapToColorEntry Key="田中" Value="{StaticResource CyanDarken1}" />
                 </s:MapToColorConverter.Entries>
             </s:MapToColorConverter>
 
