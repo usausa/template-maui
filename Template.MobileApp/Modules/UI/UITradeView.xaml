@@ -448,11 +448,11 @@
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="{x:Type module:UITradeTimeframe}">
                     <!-- ReSharper disable Xaml.BindingWithContextNotResolved -->
-                    <Button Style="{StaticResource TimeframeButton}"
+                    <Button FlexLayout.Basis="20%"
+                            Style="{StaticResource TimeframeButton}"
                             Command="{Binding Source={RelativeSource AncestorType={x:Type module:UITradeViewModel}}, Path=SelectCommand, x:DataType={x:Type module:UITradeViewModel}}"
                             CommandParameter="{Binding .}"
-                            Text="{Binding Name}"
-                            FlexLayout.Basis="20%">
+                            Text="{Binding Name}">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button"
                                          Binding="{Binding IsSelected}"
@@ -550,9 +550,9 @@
                               ColumnDefinitions="*,88,*">
                             <FlexLayout Grid.Column="0"
                                         Direction="RowReverse">
-                                <BoxView Style="{StaticResource BoardBar}"
-                                         Color="{StaticResource TradeAskBarColor}"
-                                         FlexLayout.Basis="{Binding Rate, Converter={StaticResource BasisConverter}}" />
+                                <BoxView FlexLayout.Basis="{Binding Rate, Converter={StaticResource BasisConverter}}"
+                                         Style="{StaticResource BoardBar}"
+                                         Color="{StaticResource TradeAskBarColor}" />
                             </FlexLayout>
                             <Label Grid.Column="0"
                                    Style="{StaticResource BoardQuantityLabel}"
@@ -588,9 +588,9 @@
                               ColumnDefinitions="*,88,*">
                             <FlexLayout Grid.Column="2"
                                         Direction="Row">
-                                <BoxView Style="{StaticResource BoardBar}"
-                                         Color="{StaticResource TradeBidBarColor}"
-                                         FlexLayout.Basis="{Binding Rate, Converter={StaticResource BasisConverter}}" />
+                                <BoxView FlexLayout.Basis="{Binding Rate, Converter={StaticResource BasisConverter}}"
+                                         Style="{StaticResource BoardBar}"
+                                         Color="{StaticResource TradeBidBarColor}" />
                             </FlexLayout>
                             <Label Grid.Column="1"
                                    Style="{StaticResource BoardPriceLabel}"

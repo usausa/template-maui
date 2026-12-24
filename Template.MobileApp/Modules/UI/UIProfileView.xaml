@@ -612,8 +612,8 @@
                                         IsVisible="{Binding SelectedTab, Converter={StaticResource PhotosTabConverter}}">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate x:DataType="module:UIProfilePhoto">
-                                        <Border Style="{StaticResource PhotoBorder}"
-                                                FlexLayout.Basis="33.33%">
+                                        <Border FlexLayout.Basis="33.33%"
+                                                Style="{StaticResource PhotoBorder}">
                                             <Border.GestureRecognizers>
                                                 <!-- ReSharper disable once Xaml.BindingWithContextNotResolved -->
                                                 <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type module:UIProfileViewModel}}, Path=OpenPhotoCommand, x:DataType={x:Type module:UIProfileViewModel}}"
