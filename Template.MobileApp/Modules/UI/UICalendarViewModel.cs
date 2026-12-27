@@ -67,8 +67,8 @@ public sealed partial class UICalendarViewModel : AppViewModelBase
         this.calendarService = calendarService;
 
         DisplayDateChangedCommand = MakeDelegateCommand<CalendarDisplayDateChangedEventArgs>(CommandMode.Simple, Load);
-        DayTappedCommand = MakeAsyncCommand<CalendarDayEventArgs>(x => dialog.Toast($"{x.Date:yyyy/MM/dd}").AsTask());
-        EventTappedCommand = MakeAsyncCommand<CalendarEventEventArgs>(x => dialog.Toast(x.Event.Title).AsTask());
+        DayTappedCommand = MakeAsyncCommand<CalendarDayEventArgs>(x => dialog.ToastAsync($"{x.Date:yyyy/MM/dd}").AsTask());
+        EventTappedCommand = MakeAsyncCommand<CalendarEventEventArgs>(x => dialog.ToastAsync(x.Event.Title).AsTask());
         SelectModeCommand = MakeDelegateCommand<CalendarSelectionMode>(SelectMode);
     }
 

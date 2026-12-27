@@ -126,7 +126,7 @@ public sealed partial class MainPageViewModel : ExtendViewModelBase, IShellContr
             log.DebugScreenStateChanged(x.ScreenOn);
             if (x.ScreenOn)
             {
-                await dialog.Toast("Screen on", true);
+                await dialog.ToastAsync("Screen on", true);
             }
         }));
         // ReSharper restore AsyncVoidLambda
@@ -164,11 +164,11 @@ public sealed partial class MainPageViewModel : ExtendViewModelBase, IShellContr
         await Navigator.ForwardAsync(ViewId.Menu);
 
         // ReSharper disable AsyncVoidLambda
-        Disposables.Add(notification.TappedAsObservable().ObserveOnCurrentContext().Subscribe(async x => await dialog.Toast(FormatNotificationTap(x), true)));
+        Disposables.Add(notification.TappedAsObservable().ObserveOnCurrentContext().Subscribe(async x => await dialog.ToastAsync(FormatNotificationTap(x), true)));
         // ReSharper restore AsyncVoidLambda
         if (notification.TakePendingTap() is { } pending)
         {
-            await dialog.Toast(FormatNotificationTap(pending), true);
+            await dialog.ToastAsync(FormatNotificationTap(pending), true);
         }
 
         // Receive push notifications in the foreground

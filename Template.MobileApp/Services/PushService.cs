@@ -73,7 +73,7 @@ public sealed class PushService : IDisposable
     {
         if (connection.TryMarkShown(message.Id))
         {
-            _ = dialog.Toast(FormatToast(message), true).AsTask();
+            _ = dialog.ToastAsync(FormatToast(message), true).AsTask();
             log.InfoPushShown(message.Id);
         }
 

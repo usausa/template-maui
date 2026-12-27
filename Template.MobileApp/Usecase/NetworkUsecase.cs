@@ -101,7 +101,7 @@ public sealed class NetworkUsecase
         var result = await ExecuteVerboseAsync(static (h, t) => h.GetServerTimeAsync(t), cancellationToken: cancellationToken);
         if (result.IsSuccess)
         {
-            await dialog.InformationAsync($"Get success.\r\ntime=[{result.Value.DateTime.ToLocalTime():yyyy/MM/dd HH:mm:ss}]");
+            await dialog.InformationAsync($"Get success.\r\ntime=[{result.Value.DateTime.ToLocalTime():yyyy/MM/dd HH:mm:ss}]", token: cancellationToken);
         }
     }
 
@@ -116,7 +116,7 @@ public sealed class NetworkUsecase
         {
             await dataService.ReplaceWorkEnumerableAsync(result.Value.Entries.Select(static x => x.ToWorkEntity()));
 
-            await dialog.InformationAsync($"Get success.\r\ncount=[{result.Value.Entries.Length}]\r\nSaved to Work table.");
+            await dialog.InformationAsync($"Get success.\r\ncount=[{result.Value.Entries.Length}]\r\nSaved to Work table.", token: cancellationToken);
         }
     }
 
@@ -149,7 +149,7 @@ public sealed class NetworkUsecase
     {
         if (name.Length > Length.Name)
         {
-            await dialog.InformationAsync($"Device name is longer than {Length.Name} characters.");
+            await dialog.InformationAsync($"Device name is longer than {Length.Name} characters.", token: cancellationToken);
             return;
         }
 
@@ -160,7 +160,7 @@ public sealed class NetworkUsecase
             var device = result.Value;
             var action = result.StatusCode == HttpStatusCode.Created ? "Register" : "Update";
             var status = device.IsEnabled ? "Enabled" : "Disabled";
-            await dialog.InformationAsync($"{action} success.\r\nname=[{device.Name}]\r\ngroup=[{device.GroupName}]\r\nstatus=[{status}]");
+            await dialog.InformationAsync($"{action} success.\r\nname=[{device.Name}]\r\ngroup=[{device.GroupName}]\r\nstatus=[{status}]", token: cancellationToken);
         }
     }
 
@@ -173,7 +173,7 @@ public sealed class NetworkUsecase
         var result = await ExecuteVerboseAsync(static (h, t) => h.GetSecretMessageAsync(t), authenticated: true, cancellationToken: cancellationToken);
         if (result.IsSuccess)
         {
-            await dialog.InformationAsync($"Get success.\r\nmessage=[{result.Value.Message}]");
+            await dialog.InformationAsync($"Get success.\r\nmessage=[{result.Value.Message}]", token: cancellationToken);
         }
     }
 
@@ -189,7 +189,7 @@ public sealed class NetworkUsecase
         {
             apiContext.LoginId = id;
             apiContext.SetToken(result.Value.Token);
-            await dialog.InformationAsync($"Login success.\r\nexpires=[{apiContext.TokenExpires:yyyy/MM/dd HH:mm:ss}]");
+            await dialog.InformationAsync($"Login success.\r\nexpires=[{apiContext.TokenExpires:yyyy/MM/dd HH:mm:ss}]", token: cancellationToken);
         }
     }
 
@@ -311,7 +311,7 @@ public sealed class NetworkUsecase
             {
                 if (verbose)
                 {
-                    await dialog.InformationAsync("Network is not connected.");
+                    await dialog.InformationAsync("Network is not connected.", token: cancellationToken);
                 }
                 return new NetworkResult(NetworkResultType.Disconnected, 0);
             }

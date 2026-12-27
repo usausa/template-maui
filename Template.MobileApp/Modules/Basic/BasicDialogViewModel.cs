@@ -88,7 +88,7 @@ public sealed class BasicDialogViewModel : AppViewModelBase
         ToastCommand = MakeAsyncCommand(async () =>
         {
             count++;
-            await dialog.Toast($"Count={count}");
+            await dialog.ToastAsync($"Count={count}");
         });
     }
 
