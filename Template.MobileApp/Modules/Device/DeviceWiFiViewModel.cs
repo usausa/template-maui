@@ -85,9 +85,9 @@ public sealed partial class DeviceWiFiViewModel : AppViewModelBase
         {
             Comparer = Comparer<WiFiAccessPointItem>.Create(CompareAccessPoints)
         };
-        AccessPoints.ObserveProperty(nameof(WiFiAccessPointItem.IsConnected));
-        AccessPoints.ObserveProperty(nameof(WiFiAccessPointItem.IsStale));
-        AccessPoints.ObserveProperty(nameof(WiFiAccessPointItem.AccessPoint));
+        AccessPoints.ObserveItem(nameof(WiFiAccessPointItem.IsConnected));
+        AccessPoints.ObserveItem(nameof(WiFiAccessPointItem.IsStale));
+        AccessPoints.ObserveItem(nameof(WiFiAccessPointItem.AccessPoint));
         Disposables.Add(AccessPoints);
 
         ToggleDetailCommand = MakeDelegateCommand(() => IsDetailOpen = !IsDetailOpen);

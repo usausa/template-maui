@@ -56,7 +56,7 @@ public sealed partial class SamplePdfViewModel : AppViewModelBase
         PrevPageCommand = MakeDelegateCommand(() => PageIndex--);
         NextPageCommand = MakeDelegateCommand(() => PageIndex++);
 
-        Disposables.Add(this.AsObservable(nameof(PageIndex)).Subscribe(_ => UpdatePage()));
+        Disposables.Add(this.ObserveProperty(nameof(PageIndex)).Subscribe(_ => UpdatePage()));
     }
 
     //--------------------------------------------------------------------------------

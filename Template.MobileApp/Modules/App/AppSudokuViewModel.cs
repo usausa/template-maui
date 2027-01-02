@@ -113,7 +113,7 @@ public sealed partial class AppSudokuViewModel : AppViewModelBase
         Disposables.Add(ticker.TickAsObservable().Subscribe(_ => UpdateElapsed()));
         Disposables.Add(new DelegateDisposable(ticker.Stop));
 
-        Disposables.Add(session.AsObservable(nameof(Session.IsForeground)).Subscribe(_ =>
+        Disposables.Add(session.ObserveProperty(nameof(Session.IsForeground)).Subscribe(_ =>
         {
             UpdateClock();
             if (visible)

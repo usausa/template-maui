@@ -81,6 +81,7 @@
                 <Setter Property="GoodColor" Value="#73BF69" />
                 <Setter Property="WarningColor" Value="#FADE2A" />
                 <Setter Property="CriticalColor" Value="#F2495C" />
+                <Setter Property="GridLineColor" Value="{StaticResource PanelLineColor}" />
                 <Setter Property="MutedTextColor" Value="#9CCCCCDC" />
                 <Setter Property="PrimaryTextColor" Value="{StaticResource PanelTextColor}" />
                 <Setter Property="SecondaryTextColor" Value="#A6CCCCDC" />
@@ -182,10 +183,10 @@
                                         Style="{StaticResource BoardTableChart}"
                                         Palette="{StaticResource ChartBlueShades}">
                         <clam:ClamChartView.XAxis>
-                            <clam:DateTimeAxis GridLineColor="{StaticResource PanelLineColor}" WindowSize="{Binding Window}" />
+                            <clam:DateTimeAxis WindowSize="{Binding Window}" />
                         </clam:ClamChartView.XAxis>
                         <clam:ClamChartView.YAxis>
-                            <clam:NumericAxis Minimum="0" Maximum="100" GridLineColor="{StaticResource PanelLineColor}" />
+                            <clam:NumericAxis Minimum="0" Maximum="100" />
                         </clam:ClamChartView.YAxis>
                         <clam:LineSeries ItemsSource="{Binding Samples}"
                                          YKey="core1"
@@ -222,10 +223,10 @@
                                         Style="{StaticResource BoardLegendChart}"
                                         Palette="{StaticResource ChartPurpleShades}">
                         <clam:ClamChartView.XAxis>
-                            <clam:DateTimeAxis GridLineColor="{StaticResource PanelLineColor}" WindowSize="{Binding Window}" />
+                            <clam:DateTimeAxis WindowSize="{Binding Window}" />
                         </clam:ClamChartView.XAxis>
                         <clam:ClamChartView.YAxis>
-                            <clam:NumericAxis Minimum="0" GridLineColor="{StaticResource PanelLineColor}" />
+                            <clam:NumericAxis Minimum="0" />
                         </clam:ClamChartView.YAxis>
                         <clam:AreaSeries ItemsSource="{Binding Samples}"
                                          YKey="receive"
@@ -257,7 +258,7 @@
                     <clam:ClamChartView Grid.Row="1"
                                         Style="{StaticResource BoardChart}">
                         <clam:ClamChartView.XAxis>
-                            <clam:DateTimeAxis GridLineColor="{StaticResource PanelLineColor}" WindowSize="{Binding Window}" />
+                            <clam:DateTimeAxis WindowSize="{Binding Window}" />
                         </clam:ClamChartView.XAxis>
                         <clam:BarSeries ItemsSource="{Binding Samples}"
                                         YKey="queue"

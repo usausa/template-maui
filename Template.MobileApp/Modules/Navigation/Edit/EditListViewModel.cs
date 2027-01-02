@@ -45,7 +45,7 @@ public sealed partial class EditListViewModel : AppViewModelBase
         SelectAllCommand = MakeDelegateCommand(SelectAll);
         BulkDeleteCommand = MakeAsyncCommand(BulkDeleteAsync, () => SelectedItems.Count > 0);
 
-        Observe(SelectedItems.AsObservable(nameof(SelectedItems.Count)), BulkDeleteCommand);
+        Observe(SelectedItems.ObserveProperty(nameof(SelectedItems.Count)), BulkDeleteCommand);
     }
 
     //--------------------------------------------------------------------------------

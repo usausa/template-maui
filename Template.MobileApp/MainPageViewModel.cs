@@ -138,7 +138,7 @@ public sealed partial class MainPageViewModel : ExtendViewModelBase, IShellContr
     private IObserveCommand CreateFunctionCommand(FunctionState function, ShellEvent shellEvent)
     {
         var command = MakeAsyncCommand(() => Navigator.NotifyAsync(shellEvent), () => function.Enabled.Value);
-        return Observe(function.Enabled.AsObservable(nameof(NotificationValue<>.Value)), command);
+        return Observe(function.Enabled.ObserveProperty(nameof(NotificationValue<>.Value)), command);
     }
 
     //--------------------------------------------------------------------------------

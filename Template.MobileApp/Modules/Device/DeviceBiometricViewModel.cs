@@ -83,7 +83,7 @@ public sealed partial class DeviceBiometricViewModel : AppViewModelBase
     {
         this.authenticator = authenticator;
 
-        Disposables.Add(session.AsObservable(nameof(Session.IsForeground)).Subscribe(_ =>
+        Disposables.Add(session.ObserveProperty(nameof(Session.IsForeground)).Subscribe(_ =>
         {
             UpdateAvailability();
             UpdateKey();

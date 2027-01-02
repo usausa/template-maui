@@ -32,7 +32,7 @@ public sealed partial class UITreeMapViewModel : AppViewModelBase
         this.dialog = dialog;
 
         Disposables.Add(Drawing);
-        Disposables.Add(Controller.AsObservable(nameof(Controller.Selected)).Subscribe(_ => Controller.SelectMinimumResolution()));
+        Disposables.Add(Controller.ObserveProperty(nameof(Controller.Selected)).Subscribe(_ => Controller.SelectMinimumResolution()));
         Disposables.Add(new DelegateDisposable(() => ImageHelper.ReplaceBitmap(Image, null)));
     }
 
@@ -88,14 +88,17 @@ public sealed partial class UITreeMapViewModel : AppViewModelBase
             using var loading = dialog.Indicator();
 
             // ReSharper disable once AccessToDisposedClosure
-            var (bitmap, colors) = await Task.Run(() =>
+            var bitmap = await Task.Run(() => ImageHelper.ToNormalizeBitmap(input)).ConfigureAwait(true);
+            if (bitmap is null)
             {
-                var bitmap = ImageHelper.ToNormalizeBitmap(input);
+                await Controller.StartPreviewAsync();
+                return;
+            }
 
+            var colors = await Task.Run(() =>
+            {
                 using var extractor = new ColorExtractor();
-                var colors = extractor.Extract(bitmap, 20);
-
-                return (bitmap, colors);
+                return extractor.Extract(bitmap, 20);
             }).ConfigureAwait(true);
 
             // Update

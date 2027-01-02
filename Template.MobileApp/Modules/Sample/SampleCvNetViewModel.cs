@@ -65,7 +65,7 @@ public sealed partial class SampleCvNetViewModel : AppViewModelBase
 
         SelectFeatureCommand = MakeAsyncCommand<VisionFeature>(SelectFeatureAsync);
 
-        Disposables.Add(Controller.AsObservable(nameof(Controller.Selected)).Subscribe(_ => Controller.SelectMinimumResolution()));
+        Disposables.Add(Controller.ObserveProperty(nameof(Controller.Selected)).Subscribe(_ => Controller.SelectMinimumResolution()));
         Disposables.Add(new DelegateDisposable(() => ImageHelper.ReplaceBitmap(Image, null)));
     }
 
@@ -146,6 +146,13 @@ public sealed partial class SampleCvNetViewModel : AppViewModelBase
             await Controller.StopPreviewAsync();
 
             var bitmap = ImageHelper.ToNormalizeBitmap(input);
+            if (bitmap is null)
+            {
+                await RestartPreviewAsync();
+                await dialog.InformationAsync("Capture failed. Try again.");
+                return;
+            }
+
             ImageHelper.ReplaceBitmap(Image, bitmap);
             State = CaptureState.Analyzing;
 

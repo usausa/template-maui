@@ -76,7 +76,7 @@ public sealed partial class ViewDrawerViewModel : AppViewModelBase
             IsCustomDrawerOpen = false;
         });
 
-        Disposables.Add(this.AsObservable(nameof(ModeIndex)).Subscribe(_ =>
+        Disposables.Add(this.ObserveProperty(nameof(ModeIndex)).Subscribe(_ =>
         {
             IsSfMode = ModeIndex == 0;
             IsCustomMode = ModeIndex == 1;

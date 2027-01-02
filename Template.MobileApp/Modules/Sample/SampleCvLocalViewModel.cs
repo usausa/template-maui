@@ -32,7 +32,7 @@ public sealed partial class SampleCvLocalViewModel : AppViewModelBase
         OnnxVisionUsecase onnxVisionUsecase)
     {
         this.onnxVisionUsecase = onnxVisionUsecase;
-        Disposables.Add(Controller.AsObservable(nameof(Controller.Selected)).Subscribe(_ => Controller.SelectMinimumResolution()));
+        Disposables.Add(Controller.ObserveProperty(nameof(Controller.Selected)).Subscribe(_ => Controller.SelectMinimumResolution()));
         Disposables.Add(new DelegateDisposable(() => ImageHelper.ReplaceBitmap(Image, null)));
     }
 
@@ -95,6 +95,12 @@ public sealed partial class SampleCvLocalViewModel : AppViewModelBase
 
                 // Bitmap
                 var bitmap = ImageHelper.ToNormalizeBitmap(input);
+                if (bitmap is null)
+                {
+                    await Controller.StartPreviewAsync();
+                    return;
+                }
+
                 ImageHelper.ReplaceBitmap(Image, bitmap);
 
                 // Detect

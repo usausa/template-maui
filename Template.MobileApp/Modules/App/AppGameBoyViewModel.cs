@@ -61,7 +61,7 @@ public sealed partial class AppGameBoyViewModel : AppViewModelBase
         Disposables.Add(ticker.TickAsObservable().Subscribe(_ => Fps = emulator?.Update() ?? 0));
         Disposables.Add(new DelegateDisposable(ticker.Stop));
 
-        Disposables.Add(session.AsObservable(nameof(Session.IsForeground)).Subscribe(x => _ = UpdateForegroundAsync()));
+        Disposables.Add(session.ObserveProperty(nameof(Session.IsForeground)).Subscribe(x => _ = UpdateForegroundAsync()));
 
         BackCommand = MakeAsyncCommand(OnNotifyBackAsync);
         MuteCommand = MakeDelegateCommand(ToggleMute);
