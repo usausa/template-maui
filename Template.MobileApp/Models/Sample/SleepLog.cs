@@ -39,7 +39,6 @@ public sealed class SleepNight
 
     public TimeOnly WakeTime => BedTime.AddMinutes(TotalMinutes);
 
-    // A brief waking in the middle of the night, the first and the last span never count
     public int AwakeCount => Spans
         .Where((x, i) => (x.Stage == SleepStage.Awake) && (i > 0) && (i < Spans.Count - 1))
         .Count();

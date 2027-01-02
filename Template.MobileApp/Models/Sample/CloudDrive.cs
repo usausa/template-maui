@@ -40,7 +40,6 @@ public sealed partial class DriveEntry : ObservableObject
 
     public required DriveSyncState Sync { get; init; }
 
-    // Number of items inside, only meaningful for a folder
     public int Count { get; init; }
 
     [ObservableProperty]
@@ -108,7 +107,6 @@ public sealed class CloudDrive
         }
     }
 
-    // Moves the selection into the first folder of the current place
     public string? Move()
     {
         var folder = Entries.FirstOrDefault(static x => (x.Kind == DriveItemKind.Folder) && !x.IsSelected);

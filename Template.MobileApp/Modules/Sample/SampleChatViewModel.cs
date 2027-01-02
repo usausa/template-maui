@@ -25,7 +25,6 @@ public sealed partial class SampleChatViewModel : AppViewModelBase
 
     public ObservableCollection<AiChatMessage> Messages { get; } = [];
 
-    // A field would be reported by CA2213, the session is disposed through Disposables
     private ChatSession Session { get; }
 
     // Command

@@ -50,7 +50,6 @@ public sealed class NaviScene : SceneObject
 
     private RouteGuidance? guidance;
 
-    // Smoothed route position, it eases toward the value the guidance reports
     private float position;
 
     public void Update(RouteGuidance? value)
@@ -237,7 +236,6 @@ public sealed class NaviScene : SceneObject
     // Helper
     //--------------------------------------------------------------------------------
 
-    // The position is counted in vertices, one per guidance step, not in map length
     private static int IndexAt(IReadOnlyList<PointF> route, float position) =>
         Math.Min((int)(Math.Clamp(position, 0f, 1f) * (route.Count - 1)), route.Count - 2);
 

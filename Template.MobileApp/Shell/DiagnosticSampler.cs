@@ -431,7 +431,6 @@ public sealed class DiagnosticSampler : IDisposable
         _ => DiagnosticLevel.Critical
     };
 
-    // Not connected to WiFi is a warning
     private static DiagnosticLevel WiFiLevelOf(int? signalStrength) => signalStrength switch
     {
         null => DiagnosticLevel.Warning,

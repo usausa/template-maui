@@ -1,6 +1,5 @@
 namespace Template.MobileApp.Converters;
 
-// A span as a playback reading like "3:21", the minutes are not padded
 public sealed class MinuteSecondConverter : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)

@@ -67,7 +67,6 @@ public sealed class ProjectSchedule
 
     public int DelayedCount => Tasks.Count(static x => x.State == ProjectTaskState.Delayed);
 
-    // Weighted by duration so a long task moves the number more than a short one
     public double Progress
     {
         get

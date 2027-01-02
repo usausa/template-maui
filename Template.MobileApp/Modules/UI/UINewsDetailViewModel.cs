@@ -60,7 +60,6 @@ public sealed partial class UINewsDetailViewModel : AppViewModelBase
     // Navigation
     //--------------------------------------------------------------------------------
 
-    // A detail opened from the list starts at the top, a return keeps where it was
     public override Task OnNavigatedToAsync(INavigationContext context)
     {
         if (!context.Attribute.IsRestore())

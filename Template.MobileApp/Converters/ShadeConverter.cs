@@ -1,6 +1,5 @@
 namespace Template.MobileApp.Converters;
 
-// Darkens or lightens a color by a fixed rate, for a tone built from artwork
 public sealed class ShadeConverter : IValueConverter
 {
     public float Rate { get; set; } = 1f;

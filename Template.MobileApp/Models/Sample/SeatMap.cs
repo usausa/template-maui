@@ -193,7 +193,6 @@ public static class SeatSample
         return row is >= PremiumFirstRow and <= PremiumLastRow ? SeatKind.Premium : SeatKind.Standard;
     }
 
-    // Deterministic scatter so each showing looks different but stays stable
     private static bool IsSold(int row, int column, int index)
     {
         var hash = ((row + 1) * 73) ^ ((column + 1) * 151) ^ ((index + 1) * 331);

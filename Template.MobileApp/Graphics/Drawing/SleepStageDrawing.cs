@@ -28,7 +28,6 @@ public sealed class SleepStageDrawing : DrawingObject
 
     private static readonly Color LinkColor = Color.FromArgb("#CFD8DC");
 
-    // Ordered from the top lane down, matching the SleepStage values
     private static readonly Color[] StageColors =
     [
         Color.FromArgb("#FB8C00"),
@@ -95,7 +94,6 @@ public sealed class SleepStageDrawing : DrawingObject
         }
     }
 
-    // The thin riser between two stages, so the band reads as one continuous night
     private void DrawLinks(ICanvas canvas, RectF area, float laneHeight)
     {
         canvas.StrokeColor = LinkColor;

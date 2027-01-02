@@ -94,13 +94,10 @@ public sealed partial class StockBoard : ObservableObject
 
     public required StockQuote Quote { get; init; }
 
-    // Price step of the board, also the unit of a price move
     public required double TickSize { get; init; }
 
-    // Number of updates that make up one candle, the timeframe selection changes it
     public int CandleTicks { get; set; } = 6;
 
-    // True when the last update closed a candle and started a new one
     public bool CandleAdded { get; private set; }
 
     public ObservableCollection<StockDepth> Asks { get; } = [];
@@ -154,7 +151,6 @@ public sealed partial class StockBoard : ObservableObject
         BidTotal = Bids.Sum(static x => x.Quantity) + random.Next(40000, 60000);
     }
 
-    // The board is rebuilt around the current price, the rows closest to it come last
     private void BuildSide(ObservableCollection<StockDepth> side, bool ask)
     {
         side.Clear();

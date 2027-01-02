@@ -249,7 +249,6 @@ public sealed class NetworkUsecase
     public ValueTask<NetworkResult> GetTestDelayAsync(int timeout, CancellationToken cancellationToken = default) =>
         ExecuteVerboseAsync((h, t) => h.GetTestDelayAsync(timeout, t), cancellationToken: cancellationToken);
 
-    // Cancelable from the screen (no indicator)
     public ValueTask<NetworkResult> RunTestDelayAsync(int timeout, CancellationToken cancellationToken = default) =>
         ExecuteTransferAsync((h, t) => h.GetTestDelayAsync(timeout, t), cancellationToken: cancellationToken);
 

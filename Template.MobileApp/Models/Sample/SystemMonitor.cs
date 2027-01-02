@@ -41,7 +41,6 @@ public sealed class MonitorSample
 // Sample
 //--------------------------------------------------------------------------------
 
-// A fake machine, the numbers wander within a band instead of being random noise
 public sealed class SystemMonitor
 {
     private const int LoadCount = 4;

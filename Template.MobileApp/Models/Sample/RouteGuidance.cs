@@ -32,7 +32,6 @@ public sealed record GuideStep(TurnKind Turn, int Distance, string Road, string 
 
 public sealed record LaneGuide(LaneArrow Arrows, bool IsRecommended);
 
-// A road segment of the schematic map, in map units
 public sealed record NaviRoad(float X1, float Y1, float X2, float Y2, float Width, string Name);
 
 public sealed record NaviPoi(float X, float Y, string Name, string Category);

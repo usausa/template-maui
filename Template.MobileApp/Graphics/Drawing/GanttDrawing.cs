@@ -8,7 +8,6 @@ public enum GanttPart
     Chart
 }
 
-// One class draws both bands so the date header and the bars share the same day metrics
 public sealed class GanttDrawing : DrawingObject
 {
     //--------------------------------------------------------------------------------

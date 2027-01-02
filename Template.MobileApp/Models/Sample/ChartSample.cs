@@ -74,7 +74,6 @@ public static class ChartSample
 
     private static readonly double[] RegionShares = [34, 24, 17, 14, 11];
 
-    // The numbers are fixed so that the sample looks the same on every run
     public static IReadOnlyList<MonthlySales> LoadSales() =>
     [
         .. Months.Select((x, i) => new MonthlySales
@@ -108,7 +107,6 @@ public static class ChartSample
         }))
     ];
 
-    // One year of daily counts for the calendar heatmap, weekends are quiet
     public static IReadOnlyList<ChartTimePoint> LoadContributions(DateTime today)
     {
         var start = today.AddDays(-363);

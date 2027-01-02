@@ -55,7 +55,6 @@ public static class StationTimetableSample
 
     private const int LastHour = 23;
 
-    // Departure minutes per hour band, picked so the busy hours look dense
     private static readonly int[][] Patterns =
     [
         [8, 21, 34, 47, 56],

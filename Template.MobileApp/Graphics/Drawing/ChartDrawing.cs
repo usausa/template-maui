@@ -144,10 +144,8 @@ public sealed class ChartDrawing : DrawingObject, ITapDrawing, IDisposable
 
     public bool ShowAxis { get; set; } = true;
 
-    // Ratio of the plot taken by the volume bars below the candles, 0 hides them
     public float VolumeRatio { get; set; }
 
-    // Horizontal guide drawn over the candles, used for the last traded price
     public double? MarkerValue { get; set; }
 
     public string AxisFormat { get; set; } = "{0:N0}";
@@ -1154,6 +1152,5 @@ public sealed class ChartDrawing : DrawingObject, ITapDrawing, IDisposable
         return nice * Math.Pow(10, exponent);
     }
 
-    // CubicOut
     private static float Ease(float t) => 1f - ((1f - t) * (1f - t) * (1f - t));
 }

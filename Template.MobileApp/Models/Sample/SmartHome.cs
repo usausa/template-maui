@@ -70,7 +70,6 @@ public sealed class HomeBattery
 {
     public string Name { get; set; } = default!;
 
-    // 0〜1
     public double Level { get; set; }
 
     public HomeDeviceStatus Status { get; set; }
